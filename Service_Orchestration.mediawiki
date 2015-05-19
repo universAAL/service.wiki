@@ -1,0 +1,248 @@
+<span style="font-size: small"> [[Service_Management |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation_Process|2]] [[Service_Management|3]] [[Service_Orchestration|4]] | </span> <span style="font-size: small"> [[Service Infrastructure Expert Group |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
+
+
+<font size="6">Service Orchestration</font>
+
+''NOTE: the text below is written for the old ASOR which has used OWL-S services. There is a new one available that uses Javascript. However, most of the text is still valid.''
+
+== Black-box description ==
+This component is based on the idea of support for Service Composition using an appropriate “scripting” language, such as BPEL and OWL-S, with a workflow engine for executing composite services defined in those languages. However, the AAL Space Orchestrator (ASOR) should work on the basis of a novel scripting language that allows to utilize the whole functionality available in AAL spaces, including interaction with human users and context-aware activation. Scripting Domain Specific languages facilitate programmers productivity and are especially effective for small tasks, such composing several services, with simple control and data flow.
+
+== Requirements ==
+* '''RC4_TR3:''' ''Service Composition''
+
+== Design decisions ==
+As ASOR scripts are scripts written in a certain language, there is a need for a specification of those scripts and an interpreter that can interpret and execute them. The interpreter can be realized by using an external library of an existing framework. Therefore, ASOR itself can be done with only one module. Other modules of this building block can include a shell added to the OSGi shell that enables developers to run commands by typing them in the OSGi console, at least for simulating context events as well as (visual) editors for the creation of scripts. Currently, there is only one module - ASOR itself; others will be added later.
+
+== AAL Space Orchestrator ==
+=== Black-box description ===
+The AAL Space Orchestrator manages a configurable database of the installed scripts and starts the interpreter to run such scripts in a situation-aware way. The interpreter may be part of ASOR. The idea of universAAL scripting language is to use some scripting language (like BPEL) to compose (glue) other services into one new composite service.
+
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''ASOR: AAL Space Orchestrator''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.service / srvc.asor
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  scan-composite:mvn:org.universAAL.service/srvc.asor/x.y.0/composite 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/service/trunk/srvc.asor ''<svn>''/service/trunk/srvc.asor]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/service/org.universAAL.service$srvc.asor ''<ci-service>''/org.universAAL.service$srvc.asor]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/service/site/srvc.asor/apidocs/index.html ''<ci-service>''/site/srvc.asor/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/service/srvc.asor/ ''<maven-release-service>''/srvc.asor]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/service/srvc.asor/ ''<maven-snapshots-service>''/srvc.asor]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | References
+|
+* [[Service_Orchestrator_Work_Plan | Service Orchestrator Work Plan]]
+* [[Service_Orchestrator_Installations_And_Configurations| Service Orchestrator Installations and Configurations]]
+* [[Service_Orchestrator_Blinking_Lamps_Example| Service Orchestrator Blinking Lamps Example]]
+* [[Service_Orchestrator_ASOR_Engine_Tutorial| Service Orchestrator ASOR Engine Tutorial]]
+* [[Service_Orchestrator_ASOR_Current_Status| Service Orchestrator ASOR Current Status]]
+|}
+
+=== Requirements ===
+* '''RC4_TR3''': ''Service Composition''
+Additionally, the following requirements have been defined:
+# Support for service composition to the extent of OWL-S "Composite Processes and Control Constructs" and OWL-S "Bindings (DataFlow specifications)"
+## does not necessarily mean that a syntax of OWL-S (whether XML, turtle or whatsoever) must be supported but just make sure that no major feature is missing
+## more specifically, the ASOR SL MUST avoid owls:Perform and use a serialized form of a uaal:ServiceRequest instead because it is the match-making logic of the service bus that decides about the concrete "process" to be "performed"
+# It SHOULD be possible to schedule service requests for later "execution" depending on some context event instead of directly "posting" them to the service bus
+# At all places in a script where it is allowed to embed a ServiceRequest, it must also be possible to embed a UIRequest or a ContextEvent, instead
+## in case of a UIRequest, it should be possible to wait for the corresponding user input and use it in the next constructs just similar to the "Bindings (DataFlow specifications)" of OWL-S
+## if support for #2 is provided, then also a UIRequest / a ContextEvent can be scheduled for later "execution"
+# At all places in a script where it is allowed to embed a ServiceRequest, , it must be possible to directly call another script stored separately
+## if support for #2 is provided, then also stored scripts can be scheduled for later "execution"
+# In an ASOR script, it must be possible to use certain standard ("global") variables referring to the current time, ... (which other?)
+# In an ASOR script, local variables can be set from the assumed context data by specifying a related SPARQL query that delivers the desired value; the workflow engine (the language interpreter) must then construct a service request targeted at CHE using the specfied SPARQL query
+# Composite services must be associated with either a serialized uaal:ServiceProfile (in order to make it possible for ASOR to register the composite service with the service bus) or a serialized uaal:ContextEventPattern (in order to make it possible for ASOR to automatically start with the execution of the composite service as a reaction to certain context events)
+## this feature can also be delegated to the ASOR itself instead of considering it in the specification of the SL
+## if a script is not associated with either a ServiceProfile or a ContextEventPattern, it will remain orphan unless it is called from within another script
+## in case of association with a serialized uaal:ServiceProfile, the set of standard variables available to the script should be extended to refer to data contained in a uaal:ServiceCall delivered by the service bus, e.g. the current user
+## in case of "context-aware activation" (association with a serialized uaal:ContextEventPattern) the input parameters needed by the script can be taken only from the set of standard variables (concrete syntax needed), where the variable set is extended by the following ones referring to the concrete context event that eventually activates the call of the script: ${subject}, ${subjecttype}, ${predicate}, ${object}, ${confidence}, ${provider}, ${timestamp}, and ${expirationtime}
+
+=== Features ===
+* Service composition language, ASOR scripts can work with all three buses
+* Management of scripts
+* Execution of scripts
+* Context-aware interaction
+
+=== Design Decisions ===
+The existing Persona implementation uses jBPM Workflow Engine which is under LGPL license and probably would not fit universAAL. The Engine can execute processes described in BPEL or in its own language - jPDL.
+
+An optional implementation would be OWLS-API- http://on.cs.unibas.ch/owls-api/, that has a composition engine based on OWL-S and is under MIT license.
+
+==== Introduction ====
+The latest proposal is to take [http://on.cs.unibas.ch/owls-api/index.html OWL-S API] as a basis for the ASOR. This project implements a Java APIs for running OWL-S processes. It is a part of [http://on.cs.unibas.ch/ OSIRIS Next open service infrastructure project] at the University of Basel.
+
+The project is under MIT license - [http://on.cs.unibas.ch/owls-api/license.html]. However, some of its dependencies may have a different license.
+
+The SVN Web Access is here - [http://on.cs.unibas.ch/sventon/repos/on/list/trunk/owls-api] .
+The SVN URI is http://on.cs.unibas.ch/svn/repos/on/trunk/owls-api .
+
+The idea is to extend OWL-S to add to it constructs for working with universAAL buses and general programming constructs similar to service orchestration languages like [http://docs.oasis-open.org/wsbpel/2.0/OS/wsbpel-v2.0-OS.html BPEL]. The requirements for the features to be added appear in the following section. The extended OWL-S will be called "ASOR SL" (ASOR Scripting Language).
+
+===== The benefits of using OWL-S API =====
+* Code reuse - no need to reimplement the parser and the execution engine of OWL-S
+* The benefit of using OWL-S - a possibility to reuse existing OWL-S editors such as [http://owlseditor.semwebcentral.org/index.shtml OWL-S Protege Plugin] (see [http://owlseditor.semwebcentral.org/documents/tutorial.pdf this tutorial] )  and [http://staff.um.edu.mt/cabe2/supervising/undergraduate/owlseditFYP/OwlSEdit.html OWL-S Editor from university of Malta].
+* A possibility to contribute to OWL-S, OWL-S API and OWL-S editors (the "Tapas" approach)
+* ASOR scripts will be able to use OWL-S functionality, so they can call plain java and Web Services, in addition to universAAL services
+
+===== The Concept Map =====
+* OWL classes/properties are represented by concept names with namespaces, such as owls:Process
+* The OWL-S classes are represented by grey-blue color
+* ASOR classes/concepts are represented by orange color
+* universAAL OWL/Java classes/concepts are represented by light green color
+* when non-OWL concepts are related to OWL concepts, dashed lines are used for example when we state that ASOR script contains asor:Process
+
+==== The Main Concept Map ====
+[[https://raw.githubusercontent.com/wiki/universAAL/service/ASORMainConceptMap.png|750px]]
+
+==== Design principles ====
+# The main design principle is to make one ASOR script represent multiple Service Callers/Callees, Context Publishers/Subscribers, UI Callers/Handlers. This way, for example, an implementation of a universAAL service will be transparent for the service callers. Service callers will not be aware who is handling their service request - a Java service callee or a script service callee. The same for Context Events/Service Requests/UI requests - it does not matter who publishes/consumes these messages - a script or a uAAL Java component. The following concept map demonstrates the relation between Java Application, ASOR script and the middleware - note that the origin of BusMembers (Java application or ASOR script) is transparent to the middleware and to other bus members. <span style="color:red">Important: here a different approach for owls:Process is proposed - the owls:Process will represent not a single service, but an application that can provide multiple services. Here the concept of "Process" is used in a similar way to BPEL ''process''. ASOR script is a counterpart of an AAL application, not a counterpart of universAAL Service Callee.</span><br>[[https://raw.githubusercontent.com/wiki/universAAL/service/ASORAndUAALConceptMap.png|750px]]
+# ASOR will represent uAAL Callers/Publishers (Service/UI Callers and Context Publishers) as a kind of owls:Process (or, alternatively, as a kind of owls:Perform). So an external universAAL service will be represented by a special stub owls:Process that will represent the universAAL service.
+# ASOR will represent uAAL Callees/Subscribers (Service Callees/Context Subscribers/UI Handlers) as event handlers, similar to eventHandlers of [http://docs.oasis-open.org/wsbpel/2.0/OS/wsbpel-v2.0-OS.html BPEL]<br>[[https://raw.githubusercontent.com/wiki/universAAL/service/ASORAndUAALConceptMap2.png|750px]]
+===== Specific Design Points =====
+# Make asor:CallService, asor:PublishContextEvent and asor:sendUIRequest sub classes of asor:ProcessStub which is a subclass of owls:AtomicProcess. This way the Composite Processes will contain regular owls:Perform individuals as leafs, which will have asor:ProcessStub as an object owls:process property. An alternative is to make  uaal:ServiceRequest, uaal:ContextEvent and uaal:UIRequest sub classes of asor:Perform which is a subclass of owls:Perform. ''Handles requirements 1, 3.''<br>[[https://raw.githubusercontent.com/wiki/universAAL/service/ASORControlConstructStub.png|750px]]
+# Implementing event handlers. The process will have a property asor:eventHandler. The range of asor:eventHandler could be asor:EventHandler class that can have a property asor:eventSubscription with range asor:EventSubscription. uaal:ServiceProfile, uaal:ContextSubscription and uaal:UIProfile will be sub classes of asor:EventSubscription. The asor:eventSubscription property means that once uaal:ServiceCall or uaal:ContextEvent or uaal:UIRequest arrive asynchronously to the process run by ASOR, an action is performed as specified by the asor:action property. Its range is owls:Perform. (Note that this way any OWL-S service can be called on receiving uAAL:ServiceCall or uaal:ContextEvent).  Additional properties of asor:EventHandler will be asor:event and asor:binding. asor:event will have asor:Event as the range. asor:Event will have uaal:ServiceCall, uaal:ContextEvent or uaal:UIRequest as sub classes. asor:binding will "bind" the values of asor:Event with input parameters of the process associated with owls:Perform or with local variables of the process. ''Handles requirements 2, 3.2, 4, 6, 7''<br>[[https://raw.githubusercontent.com/wiki/universAAL/service/ASOREventHandler.png|750px]]
+# Add global properties to asor:Process, for example asor:currentTime, asor:user, similarly to [[http://docs.codehaus.org/display/MAVENUSER/MavenPropertiesGuide Maven built in properties]] Current time should be a pseudo-property which will return current time every time it is used in a query. 
+# Requirement 3.1 should be handled by the regular owls:binding.
+# the requirement 7.4 is not clear - why the binding of the properties of the context event should be restricted
+# the question remains which reasoning should be done by the ASOR and which reasoning should be done by universAAL. The match-making should probably be done by universAAL. Queries of local variables in ASOR process, could involve reasoning performed by ASOR (OWL-S API).
+
+=== Implementation ===
+==== Initial implementation from selected input projects ====
+A current implementation in Persona is in http://forge.universaal.org/svn/service/sandboxes/persona/workflow.server/
+
+==== Work Division ====
+* Scripting language specification - lead by IBM with 3 PMs, contribution by CERTH, Fh-IGD, and FZI
+* Realization of the language interpreter - IBM 2.5 PMs
+* Realization of the Orchestrator with context-aware activation (Fh-IGD 2 PMs, design contribution by FZI)
+
+==== Development Plan ====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M28
+| Scripting language specification 
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+| Realization of the language interpreter 
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing, currently OWLS-API is used
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+| Realization of the Orchestrator with context-aware activation
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | open
+|-
+|}
+
+=== Test Cases ===
+Implement various small applications which include sending and receiving context events, and calling services based on the received context events.
+Implement one of the WP4 applications as a universAAL script instead of Java.
+<!--
+== ASOR shell ==
+=== Black-box description ===
+A shell added to the OSGi shell that enables developers to run commands by typing them in the OSGi console, at least for simulating context events. 
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''ASOR shell''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| TBD
+|}
+
+=== Requirements ===
+=== Features ===
+=== Design Decisions ===
+The [http://code.google.com/p/osgilab/wiki/UniversalShell Universal Shell] (note the similarity in the name) could be used to define commands for all the OSGi shells. 
+Consider also [http://felix.apache.org/site/rfc-147-overview.html| RFC 147] for OSGi shells.
+
+=== Implementation ===
+==== Initial implementation from selected input projects ====
+None.
+==== Work Division ====
+To be defined 
+==== Development Plan ====
+To be defined
+=== Test Cases ===
+Writing scripts to run from the OSGi shell.
+
+== ASOR Visual Editor ==
+=== Black-box description ===
+A graphical interactive tool to facilitate the development of orchestrating scripts based on the knowledge about available functionality and / or loaded ontologies
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''ASOR Visual Editor''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| TBD
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| TBD
+|}
+=== Requirements ===
+=== Features ===
+=== Design Decisions ===
+=== Implementation ===
+==== Initial implementation from selected input projects ====
+An existing implementation from OASIS can be used - [https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_555cb] . For more details - contact Konstantinos Giannoutakis.
+==== Work Division ====
+To be defined. 
+==== Development Plan ====
+To be defined. Possible cooperation with the task 3.5.
+=== Test Cases ===
+Manual writing of orchestration scripts.
+-->
+==Chapters==
+
+*[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
+*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
+*[[Service_Management|3 - Service Management]] 
+*[[Service_Orchestration|4 - Service Orchestration]]

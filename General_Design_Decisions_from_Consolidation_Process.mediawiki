@@ -1,0 +1,88 @@
+<span style="font-size: small"> [[Service Infrastructure Expert Group |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation_Process|2]] [[Service_Management|3]] [[Service_Orchestration|4]] | </span> <span style="font-size: small"> [[Service_Management |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
+
+
+<font size="6"> General Design Decisions from Consolidation Process</font>
+
+== Design Decisions ==
+* Service Model and Service Brokering
+** Service offers and requests shall be described based on rich formal semantics which allow for automatic matchmaking based on a variety of background information during runtime. This decouples service consumer and provider to an utmost degree and ensures a maximum of openness for different service providers.
+** Specifaction of service offers and requests directly via java-API and other simple formats that are easily accesible by developers. If possible different alternatives should be provided, so that the developer can choose an alternative that suits him/her best.
+** A highly visible, used and standardized protocol and format for describing service offers, service requests and service composition shall be used.
+* Querying Services
+** It shall be possible to specify queries that return a set of services that match to the query. This allows the service caller to exert more control, since the service is not called automatically by the framework, but by the service caller.
+* Handling of composite services
+** A framework for easy combination of existing services into aggregate services shall be provided. The focus shall be set on and ease-to-use and highly visible, used and standardized service composition language.
+
+== Analysis of Input Projects ==
+Based on the above design decisions and general demands, all input projects were analyzed and compared. The result can be seen in the table below. Based on this comparison, PERSONA was selected as base implementation.
+
+* Legend
+** Green = highly compliant
+** Yellow = somewhat compliant
+** Red = not compliant
+
+    
+[[https://raw.githubusercontent.com/wiki/universAAL/service/SIEGInputProjects.png|1000px|center]]
+
+<!--
+{| border="1"
+|-
+! Design Decisions & Demands
+! PERSONA
+! SOPRANO
+! MPOWER
+! OASIS
+|-
+| Rich formal semantics
+| style="background:lime" | service model based on OWL-S
+| style="background:lime" | service model based on Diane Service Description Language
+| style="background:yellow" | service model based on Dynamic SOA
+| style="background:lime" | service model based on OWL
+|-
+| Automated semantic matchmaking during runtime
+| style="background:lime" | OWL-S matchmaker is used
+| style="background:lime" | Diane matchmaker is used
+| style="background:red" | no
+| style="background:lime" | based on OWL reasoning
+|-
+| Simple way to specify offers and requests
+| style="background:yellow" | java specification is supported, requests can be formulated in sparql
+| style="background:red" | Diane Service Description Language is complex and solely text based
+| style="background:lime" | Descrption done in WSDL, tool support for incorporation in code of service callee available
+| style="background:lime" | Tool support for semantic annotation of SOAP services is available
+|-
+| - in java and other formats
+| style="background:lime" | different textual and java is supported
+| style="background:red" | different textual and java is supported
+| style="background:lime" | different textual and java is supported
+| style="background:lime" | different textual and java is supported
+|-
+| Highly visible, used and standardized protocol and format
+| style="background:lime" | based on OWL-S and SPARQL
+| style="background:red" | DSD is not widely used and has almost no community
+| style="background:lime" | SOAP and dynamic SOAP is widely used
+| style="background:red" | approach of OWL annotated SOAP services is not widely used
+|-
+| Query for services
+| style="background:lime" | SPARQL
+| style="background:red" | not supported
+| style="background:yellow" |
+| style="background:yellow" |
+|-
+| Simple and well known approach to service composition
+| style="background:lime" | BPEL
+| style="background:lime" | BPEL
+| style="background:lime" | BPEL
+| style="background:lime" | BPEL
+|}
+-->
+
+== Adoption of technologies ==
+The choice of the input project was simple since only PERSONA was compliant with the requirements in all categories.
+
+== Chapters ==
+
+*[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
+*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
+*[[Service_Management|3 - Service Management]] 
+*[[Service_Orchestration|4 - Service Orchestration]]

@@ -1,0 +1,109 @@
+<span style="font-size: small"> [[Service_Orchestration |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation_Process|2]] [[Service_Management|3]] [[Service_Orchestration|4]] | </span> <span style="font-size: small"> [[General Design Decisions from Consolidation_Process |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
+
+
+<font size="6">Introduction to the Service Infrastructure Expert Group</font>
+
+<!--
+[[https://raw.githubusercontent.com/wiki/universAAL/service/SIEG_ID.png]]
+-->
+
+==ID Card==
+{| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Service Infrastructure''
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
+| http://forge.universaal.org/gf/project/service/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | SVN Root Repository
+| http://forge.universaal.org/svn/service
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
+| http://depot.universaal.org/wiki/Home
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
+| http://forge.universaal.org/gf/project/service/tracker/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forums
+| http://forge.universaal.org/gf/project/service/forum/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| http://depot.universaal.org/hudson/job/service/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| http://depot.universaal.org/hudson/job/service/site/srvc.pom/apidocs/index.html
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| http://depot.universaal.org/maven-repo/releases/org/universAAL/service/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| http://depot.universaal.org/maven-repo/snapshots/org/universAAL/service/
+|}
+
+== Definition ==
+The '''Service Infrastructure Expert Group (SIEG)''' deals with the definition and implementation of universAAL's (uAAL) service infrastructure. In particular, the group identifies '''platform tasks related to service-based interoperability''' and examines possible solutions for those tasks. Those tasks include: (1) define SIEG's scope; (2) take major design decisions; (3) indentify basic building blocks that compose uAAL's service infrastructure; (4) select a first set of software artifacts taken from one input project that act as a base implementation.
+
+== Scope ==
+=== Service Model ===
+* all the tasks related to data representation fall in this category; examples of exchangeable data that have to be modeled are: service profiles, service requests, service responses, and the language for the definition of composite services
+* the above examples are all domain-independent and related to the basics of the service model; on the plugins layer, however, this basic model can be extended in the direction of domain-specific commonalities
+* aspects of service communication, like which protocol to use, could also be part of the service model
+* semantic services and their modelling
+=== Brokering between service requester and provider agents ===
+* brokerage mechanisms help to keep the two sides of a "negotiation" independent from each other. A broker must perform matchmaking between each received request and the available offer to find out the best match for the customer side. To be able to do this, all the communication contracts for registering an offer (here, a service), submitting a request, and providing a response must be specified.
+=== Querying available services ===
+* even with a brokerage mechanism, there are situations where a party might be interested in the info about all the services available or about the availability of offers matching a certain request without doing anything for responding to that request. Examples are: a component in the system that wants to generate a task-based menu of all available user services so that human users can easily find and utilize such services, or a service orchestrator that is responsible for executing scripts that define composite services and wants to know which of those composite services can be offered based on the availability of the "sub-services". A possible task in this regard is the definition of subscription / notification protocols as well as query / reply protocols.
+=== Handling composite services ===
+* all tasks related to (1) the management of composite services and reflecting them as available offers, and (2) execution of the workflow definition underlying a composite service after it (the composite service) was selected as the offer matching a concrete request at hand.
+
+=== Common services ===
+* The previous areas cover those dealing with the core of the service infrastructure. The common services area, however, deals with concrete service components (or scripts) realizing (or defining) very commonly needed services. Such service components and scripts can be seen as platform plugins that make the development of a series of AAL services and applications easier.
+
+=== SIEG Tools ===
+SIEG will consider developing a workflow language and a composition engine for composing services.
+
+== Relationship to the Concrete Architecture ==
+The goal of the Service Infrastructure is to fulfill the requirements in the paragraph 4.6.2.4  Service Orientation, of D1.2-B - "AAL Reference Architecture Requirements".
+
+The Service Infrastructure relates to the following parts of the D1.3-C - "The universAAL Reference Architecture for AAL", Part III,
+
+2.3 The behavioral aspects (service collaboration patterns):
+
+2.3.1.1 Platform-to-Platform services:
+
+* RAS#1.23  Runtime Orchestration of services
+
+The next  figure shows universAAL concrete architecture with highlighted Service Infrastructure building blocks:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/service/ArchServiceHighlight.png|800px]]
+
+The following abstract building blocks from the System Decomposition Model in the universAAL deliverable D1.3 Part IV fall into the scope of the SIEG expert group: 
+
+[[https://raw.githubusercontent.com/wiki/universAAL/service/ArchServiceBB.png|700px]]
+
+==Concerns & Requirements==
+
+'''Concerns/Needs:''' Quality of Service, Deployability, Extendibility and Reusability, Configurability & Flexibility, Compliance to Standards.
+
+The following requirements are related to this expert group. More information about the requirements can be found in [http://www.universaal.org/index.php?option=com_content&view=article&id=66&Itemid=15 D1.2-D]. For a more detailled mapping between requirements and building blocks / software artefacts please refer to the page of the individual building block.
+
+'''High-level requirements'''
+* '''RC4_R1''' ''Enabling service orientation:'' The reference architecture shall define a framework that enables service orientation.
+* '''RC4_R2''' ''Easy development and deployment of services:'' The reference architecture shall define a framework that supports development, packaging and deployment of services.
+* '''RC4_R3''' ''Enabling semantic interoperability:'' The reference architecture shall define a framework that enables semantic interoperability.
+
+'''Technical requirements'''
+
+* '''RC4_TR1:''' ''Semantic matchmaking'' The service infrastructure shall support semantic service matchmaking [Covers RC4_R3, RC4_R1]. Rationale: Enabling semantic service matching is core part of any system that provides for semantic interoperability.
+* '''RC4_TR2:''' ''Service Description'' The service infrastructure shall support service description based on a shared, formal and explicit domain model [Extends RC4_TR1]. Rationale: To achieve semantic interoperability declarative description of services and service re-quests need to be available. These declarative descriptions are then matched by an independent component to achieve semantic interoperability.
+* '''RC4_TR3:''' ''Service Composition'' The service infrastructure shall support the composition and packaging of services by means of easy-to-use service composition tools that rely on a service composition language [Covers RC4_R1, RC4_R2]. Rationale: Service composition allows for greater reuse of services. Tool support shall enable non-technicians to compose complex services by packaging existing solutions.
+* '''RC4_TR4:''' ''Service Configuration'' Service deployers, service providers, administrators shall have the possibility to access, configure and administer relevant parts or properties of deployed services [Covers RC4_R2]. Rationale: Configuration of services is necessary to adapt existing services to needs and requirements of different users and user groups.
+* '''RC4_TR5:''' ''Tools for Deployment of Services'' Easy to use tools shall support deployment of services [Covers RC4_R2]. Rationale: Providing tool support for deployment of services is necessary to reduce deployment time and costs. This is the main measure to achieve easy deployment of services.
+* '''RC4_TR6:''' ''Service Registry'' The platform shall define a service registry where available services are collected and service can be queried and accessed. Managing listeners for registration/cancellation of services must be supported [Covers RC4_R1, RC4_R3]. Rationale: A service registry is able to decouple service providers and service consumers. Decoupling is necessary to allow for semantic interoperability.
+* '''RC4_TR7:''' ''Ontology Mapping'' The platform shall support declarative mapping between "service requester agents " and "service provider agents" that use different vocabularies (ontologies) [Covers RC4_R3]. Rationale: This declarative mapping is also called semantic service matching.
+
+==Chapters==
+
+*[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
+*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
+*[[Service_Management|3 - Service Management]] 
+*[[Service_Orchestration|4 - Service Orchestration]]

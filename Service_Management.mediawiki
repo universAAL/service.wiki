@@ -1,0 +1,195 @@
+<span style="font-size: small"> [[General Design Decisions from Consolidation_Process |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation_Process|2]] [[Service_Management|3]] [[Service_Orchestration|4]] | </span> <span style="font-size: small"> [[Service_Orchestration |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
+
+
+<font size="6">Service Management</font>
+== Black-box description ==
+Extends the middleware by providing for service-based semantic interoperability. It mediates between independently developed provider and requester agents that might be arbitrarily distributed on different nodes within an AAL space. It hides the distribution and the possible heterogeneity of the execution environment of the provider and requester agents. It defines protocols for provider agents how to advertise their service utilities by semantically describing them in service profiles and how to cooperate in the processing of service requests. It also defines protocols for requester agents how to formulate their requests semantically in terms of goals that they want to reach. Finally, it resolves the mediation task by matchmaking between the received service requests and the advertised service profiles and by taking over all the necessary conversions for realizing the targeted end-to-end communication without the need that the two ends know each other. It should be sufficient that they share the same or at least a compatible understanding of the related domain.
+
+''This building block consists of a single component: the service bus.''
+
+== Bundles ==
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Service Bus''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.bus.service {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.bus.service.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.service.core ''<svn>''/middleware/trunk/middleware.core/mw.bus.service.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.service.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.bus.service.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.service.core ''<ci-middleware>''/org.universAAL.middleware$mw.bus.service.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.service.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.bus.service.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.bus.service.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.bus.service.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.bus.service.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.bus.service.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.service.core/ ''<maven-release-middleware>''/mw.bus.service.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.service.osgi/ ''<maven-release-middleware>''/mw.bus.service.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.service.core/ ''<maven-snapshots-middleware>''/mw.bus.service.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.service.osgi/ ''<maven-snapshots-middleware>''/mw.bus.service.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| Enterprise Architect: 10- Context View/WP2 subsection/mw.bus.service
+|}
+
+== Requirements ==
+* '''RC4_TR1:''' ''Semantic matchmaking''
+* '''RC4_TR2:''' ''Service Description''
+* '''RC4_TR6:''' ''Service Registry''
+* '''RC9_R1:''' ''Dependability''
+
+== Features ==
+* Distribution and heterogeneity of Service Providers and Service Requesters is hidden from the involved parties
+* No a priori agreement is required between Service Providers and Service Requesters
+* Available services can be queried and listened to
+* The service consumption is semantics based - Service Requesters specify the semantics of the requested service, rather than specifying its syntax
+
+== Design Decisions & specification ==
+=== Reliability ===
+Currently, all the matchmaking (the decision which Service to call) is performed in the ''coordinator'' -- the node that holds all the service profiles. All the communication in the ServiceBus flows through the coordinator node. If the coordinator node fails, the service bus stops to function -- we have a single point of failure here.
+
+'''Targeted Improvements''': Improve reliability
+
+=== Format of Service Profiles and Service Requests ===
+The Service Profiles and Service Requests will be formulated in two ways:
+# using Java classes mapped to OWL classes. The idea is to save the programmers working directly with RDF, OWL and SPARQL. Currently, Semantic Web technologies are not widespread enough and they are not part of standard Computer Science curriculum. Many programmers are unfamiliar with the Semantic Web technologies and can be intimidated by them.
+# using RDF and OWL directly - more terse way than the Java classes
+'''Targeted Improvements''': Enhance the interfaces to add SPARQL querying and composition by query
+
+=== Match Making ===
+Match Making is finding appropriate Service Operations according to their Service Profiles, that match Service Request.
+
+The current match making in universAAL:
+The service request is broadcasted to all service providers with matching service profiles. However, if one service provider has several matching service profiles - the best service profile of that service provider is chosen. 
+The "best" here means more specialized. For example, if we have the hierarchy of classes: Lamp subClassOf (isA as in OO) LightSource and two service profiles - one that talks about a Lamp and another that talks about LightSource. If a service request for an operation on a Lamp will be sent, the best profile is the one that talks about a Lamp, since it is more specialized. The profile that talks about LightSource matches the request for an operation on a Lamp, since Lamp isA LightSource, however it is less specialized than the profile that talks about Lamp, so it is not chosen. 
+A profile that talks about specific values will be preferred over a profile that talks about generic values. For example, a profile that handles some specific lamp or a lamp at some specific location will be preferred over the profile that talks about all the lamps. This way less parameters will be sent providing better performance.
+
+The matchmaking is based on sub class relationships (''rdfs:subClassOf'') for Service classes, and makes heavy use of the basic matchmaking capabilities of [http://forge.universaal.org/wiki/middleware:Data_Representation_Building_Block Data Representation building block] of the middleware for matching input, output, and effects.
+
+'''Targeted Improvements''': Implement support for permissions and non-functional parameters
+
+=== The Protocol - register/unregister, send request/ response, input/output parameters etc. ===
+The current protocol is as follows:
+# ServiceProvider (that implements ServiceCallee) registers ServiceProfile
+# ServiceRequester sends ServiceRequest to the ServiceBus, by passing the ServiceRequest to ServiceCaller.call() method
+# Matchmaking is performed by the ServiceBus
+# ServiceCall object is created by the ServiceBus from ServiceRequest
+## input parameters are deduced from the service request according to "filtering inputs"
+# ServiceCall object is passed to ServiceProvider.handleCall() method
+# ServiceProvider.handleCall() processes the call and returns a ServiceResponse
+# the ServiceResponse is returned to the ServiceRequester.
+# Service provider can unregister the service
+'''Targeted Improvements''': None planned.
+
+=== Querying services, listening to services ===
+There should be a possibility to query existing services without calling them. There should be also a possibility to register as a listener to some services and receive notifications when some service becomes available/unavailable.
+
+This way the Service Requesters will be able to 
+# dynamically react to changes in Service Providers (register/unregister)
+# query for existing services and implement their own custom match making, not using the standard match-making mechanism
+
+'''Targeted Improvements''': complete the implementation
+
+== Implementation ==
+=== Initial implementation from selected input projects ===
+The initial implementation was taken from PERSONA.
+
+'''Reliability'''
+
+The current implementation is in ''org.universAAL.middleware.service.impl.ServiceBusImpl'' in mw.bus.service.core.
+
+'''Service Profiles and Service Requests'''
+
+The current implementation is based on ''org.universAAL.middleware.service.owls.profile.ServiceProfile'' and ''org.universAAL.middleware.service.ServiceRequest'' in mw.bus.service.core.
+
+'''Match-Making'''
+
+The current implementation is based on ''org.universAAL.middleware.service.impl'' in mw.bus.service.core.
+
+'''The Protocol'''
+
+The current implementation of the protocol is in ''org.universAAL.middleware.service.ServiceBus'', other interfaces/classes in ''org.universAAL.middleware.service'',
+and in ''org.universAAL.middleware.service.impl.ServiceBusImpl'', in mw.bus.service.core.
+
+'''Querying services, listening to services'''
+
+The listening is implemented by ''org.universAAL.middleware.service.AvailabilitySubscriber'',
+''org.universAAL.middleware.service.ServiceBus.addAvailabilitySubscription()'', in the mw.bus.service.core.
+
+The querying is done via the following methods:
+* ''public ServiceProfile[] getAllServices(String callerID);''
+* ''public ServiceProfile[] getMatchingService(String callerID, Service s);''
+* ''public ServiceProfile[] getMatchingService(String callerID, String[] keywords);''
+
+=== Work Division ===
+Fh-IGD: 2 PMs
+* complete the implementations for querying service profiles
+* add support for declaring the required permissions in service profiles and enhance the matchmaking to check granted permissions against the required ones (in coordination with enhancements in mw.bus.model and in cooperation with the security expert group) 
+* improve support for non-functional parameters (OWL-S service parameters) and improve the documentation to push their usage
+CERTH: 2.5 PMs
+* enhance the interfaces to allow direct work with OWL and SPARQL as strings in addition to the equivalent Java interfaces 
+* enhance the mechanisms and the Java interface for SPARQL-based service requests and queries to handle also the case of “composition by query” 
+
+UNISIG (part of their general work on reliability)
+* revise bus strategy to avoid single point of failure
+
+=== Development Plan ===
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+| complete the implementations for querying service profiles
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+| add support for declaring the required permissions in service profiles and enhance the matchmaking to check granted permissions against the required ones (in coordination with enhancements in mw.bus.model and in cooperation with the security expert group)
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+| Improve support for non-functional parameters (OWL-S service parameters) and improve the documentation to push their usage
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+| Enhance the interfaces to allow direct work with OWL and SPARQL as strings in addition to the equivalent Java interfaces
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | partly done (OWL done, SPARQL open)
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+| enhance the mechanisms and the Java interface for SPARQL-based service requests and queries to handle also the case of “composition by query”
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | not started
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+| Revise bus strategy to avoid single point of failure
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|-
+|}
+
+== Test Cases ==
+'''Reliability'''
+* Inject failures and see how the bus handles them.
+
+'''Format of Service Profiles and Service Requests'''
+* Implement examples of ServiceRequests in terms of OWL
+* Implement examples of service composition by query
+
+'''Querying services, listening to services'''
+* Populate the ServiceBus with various Service Callees/Service Profiles and run various queries on them.
+
+'''Match Making'''
+* Testing security: Register service callees/profiles with different required permissions. Install applications with matching/not matching granted permissions. Send service requests from different applications and check that the applications with matching permissions succeed and the applications with not matching permissions fail to call the service callees.
+* Testing non-functional parameters - register service callees with the same profile except for different non-functional parameters. Send service requests and check that service callees with better non-functional parameters are chosen.
+
+==Chapters==
+
+*[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
+*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
+*[[Service_Management|3 - Service Management]] 
+*[[Service_Orchestration|4 - Service Orchestration]]

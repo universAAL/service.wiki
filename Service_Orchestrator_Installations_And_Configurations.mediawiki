@@ -1,0 +1,77 @@
+<span style="font-size: small"> [[Service_Orchestrator_High_Level_Design |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation_Process|2]] [[Service_Management|3]] [[Service_Orchestration|4]] [[Service_Orchestrator_High_Level_Design|5]] [[Service_Orchestrator_Installations_And_Configurations|6]] [[Service_Orchestrator_Blinking_Lamps_Example|7]] | </span> <span style="font-size: small"> [[Service_Orchestrator_Blinking_Lamps_Example |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p>
+
+
+== Description ==
+The intention of this page is to describe how to build the environment for developing ASOR.
+The environment consists of:
+# Open source we are using - [http://on.cs.unibas.ch/owls-api/index.html OWL-S API]
+# Protégé application- using this application, it is possible to define ontologies in a convenient way - this applicationalone is not sufficient for writing scripts
+# OWLS Editor plugin - this is a plugin that can be added to the Protégé application, after adding this plugin it is also possible to create scripts in the Protégé application
+# GraphViz tool - this is a graphic tool that is connected to Protégé, using this tool it is possible to define OWL scripts graphically
+# Validators & Convertors - no installation is required, those validators & Convertors enable to validate a specific format (for example RDF/XML) and enable to convert to other format (for example RDF/Turtle)
+
+Stay with me, and in the followings sections you will learn step by step how to build the entire environment and how to configure it.
+
+== [http://on.cs.unibas.ch/owls-api/index.html OWL-S API] Open Source ==
+''Note that the open source was already download the uAAL svn''
+1. First you should configure your settings.xml file with repositories related to the OWL-S API open source, open your settings.xml file (is located at <user_home_directory>\.m2\)
+2. Add the followings repositories:
+ <repositories>
+ ...
+   <repository>
+      <id>on.cs.unibas.ch</id>
+      <name>DBIS Maven Releases Repository</name>
+      <url>http://on.cs.unibas.ch/maven/repository</url>
+   </repository>
+   <repository>
+      <id>on.cs.unibas.ch</id>
+      <name>DBIS Maven Snapshots Repository</name>
+      <url>http://on.cs.unibas.ch/maven/snapshots-repository</url>
+   </repository>
+ </repositories>
+3. Import the project from the [http://forge.universaal.org/svn/service/sandboxes/noamsh/ASOR/owls-api svn]
+
+Now, you are ready to use the OWL-S API !
+
+== Protégé Application ==
+# Download version 3.4.8 of Protégé from the following location: [http://protege.stanford.edu/download/protege/3.4/installanywhere/Web_Installers], choose the version that comes with VM.
+# Install the application:
+## Please pass all steps with choosing the default options till you arrive to the 'Choose Java Virtual Machine'
+## In the 'Choose Java Virtual Machine' phase you should choose virtual machine that is higher than version 1.5. Therefore select 'Choose a Java VM already installed on this system' and choose one amongst the suggested path, see the following figure:[[https://raw.githubusercontent.com/wiki/universAAL/service/protege_installation_select_jvm.png]]
+## Continue all the way to the end with choosing the default options
+
+== OWLS Editor Plugin ==
+# Download the latest plugin from [http://projects.semwebcentral.org/frs/?group_id=25]
+# Extract the zip file content into: <protégé_installation_path>\plugins\ 
+# To enable the OWLS in the Protégé application do as follows (after you created a new project / opened an existing project):
+## In the Protégé application navigate to 'Project->Configure..'
+## In the displayed screen check the 'Owlstab' option: [[https://raw.githubusercontent.com/wiki/universAAL/service/enable_owls_editor.png]]
+## Now a new tab will be added named 'OWL-S Editor; [[https://raw.githubusercontent.com/wiki/universAAL/service/owls_tab.png]]
+## Useful tip: in case the GUI wasn't updated with your latest change - re-open the project and you will see that the GUI is updated with your latest change
+
+== GraphViz Tool ==
+# Download version 2.28 of GraphViz from the following location: [http://www.graphviz.org/Download_windows.php/]
+# Install the application and remember the path you choose for the installation (you will need it when you will connect GraphViz to Protégé)
+# To enable the possibility to define scripts graphically do as follows:
+## In Protégé application select the 'OWL-S Editor' tab
+## Press on the 'Options' button: [[https://raw.githubusercontent.com/wiki/universAAL/service/owls_tab_options_button.png]]
+## In the opened screen configure the installation path of the GraphViz tool:[[https://raw.githubusercontent.com/wiki/universAAL/service/configure_graphviz_installation_path.png]]
+# Restart the Protégé application, and now you will be able to see the scripts graphically: [[https://raw.githubusercontent.com/wiki/universAAL/service/owls_graphic_script.png]]
+
+== Validators & Convertors ==
+List of Validators & Convertors:
+# [http://owl.cs.manchester.ac.uk/converter/]
+# [http://any23.org/]
+Another useful Validator (just a validator):
+# [http://www.w3.org/RDF/Validator/]
+
+
+== Chapters ==
+
+*[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
+*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
+*[[Service_Management|3 - Service Management]] 
+*[[Service_Orchestration|4 - Service Orchestration]]
+*[[Service_Orchestrator_High_Level_Design|5 - Service Orchestrator High Level Design]] 
+*[[Service_Orchestrator_Installations_And_Configurations|6 - Service Orchestrator Installations and Configurations]]
+*[[Service_Orchestrator_Blinking_Lamps_Example|7 - Service Orchestrator Blinking Lamps Example]]
