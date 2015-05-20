@@ -1,4 +1,4 @@
-<span style="font-size: small"> [[Service Infrastructure Expert Group |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation_Process|2]] [[Service_Management|3]] [[Service_Orchestration|4]] | </span> <span style="font-size: small"> [[Service_Management |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
+<span style="font-size: small"> [[Service Infrastructure Expert Group |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation Process|2]] [[Service Management|3]] [[Service Orchestration|4]] | </span> <span style="font-size: small"> [[Service Management |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
 
 
 <font size="6"> General Design Decisions from Consolidation Process</font>
@@ -84,5 +84,5 @@ The choice of the input project was simple since only PERSONA was compliant with
 
 *[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
 *[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
-*[[Service_Management|3 - Service Management]] 
-*[[Service_Orchestration|4 - Service Orchestration]]
+*[[Service Management|3 - Service Management]] 
+*[[Service Orchestration|4 - Service Orchestration]]

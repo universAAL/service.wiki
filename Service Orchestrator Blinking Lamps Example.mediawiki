@@ -1,4 +1,4 @@
-<span style="font-size: small"> [[Service_Orchestrator_Installations_And_Configurations |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation_Process|2]] [[Service_Management|3]] [[Service_Orchestration|4]] [[Service_Orchestrator_High_Level_Design|5]] [[Service_Orchestrator_Installations_And_Configurations|6]] [[Service_Orchestrator_Blinking_Lamps_Example|7]] | </span> <span style="font-size: small"> [[Service Infrastructure Expert Group |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
+<span style="font-size: small"> [[Service Orchestrator Installations And Configurations |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation Process|2]] [[Service Management|3]] [[Service Orchestration|4]] [[Service Orchestrator High Level Design|5]] [[Service Orchestrator Installations And Configurations|6]] [[Service Orchestrator Blinking Lamps Example|7]] | </span> <span style="font-size: small"> [[Service Infrastructure Expert Group |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
 
 = Introduction =
 The intent of this page is to learn step by step the OWL-S scripting language. <br>
@@ -737,8 +737,8 @@ In this section you extended your knowledge in the OWL-S language, also you lear
 
 *[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
 *[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
-*[[Service_Management|3 - Service Management]] 
-*[[Service_Orchestration|4 - Service Orchestration]]
-*[[Service_Orchestrator_High_Level_Design|5 - Service Orchestrator High Level Design]] 
-*[[Service_Orchestrator_Installations_And_Configurations|6 - Service Orchestrator Installations and Configurations]]
-*[[Service_Orchestrator_Blinking_Lamps_Example|7 - Service Orchestrator Blinking Lamps Example]]
+*[[Service Management|3 - Service Management]] 
+*[[Service Orchestration|4 - Service Orchestration]]
+*[[Service Orchestrator High Level Design|5 - Service Orchestrator High Level Design]] 
+*[[Service Orchestrator Installations And Configurations|6 - Service Orchestrator Installations and Configurations]]
+*[[Service Orchestrator Blinking Lamps Example|7 - Service Orchestrator Blinking Lamps Example]]

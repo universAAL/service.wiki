@@ -1,4 +1,4 @@
-<span style="font-size: small"> [[Service_Management |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation_Process|2]] [[Service_Management|3]] [[Service_Orchestration|4]] | </span> <span style="font-size: small"> [[Service Infrastructure Expert Group |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
+<span style="font-size: small"> [[Service Management |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation Process|2]] [[Service Management|3]] [[Service Orchestration|4]] | </span> <span style="font-size: small"> [[Service Infrastructure Expert Group |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
 
 
 <font size="6">Service Orchestration</font>
@@ -45,11 +45,11 @@ The AAL Space Orchestrator manages a configurable database of the installed scri
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | References
 |
-* [[Service_Orchestrator_Work_Plan | Service Orchestrator Work Plan]]
-* [[Service_Orchestrator_Installations_And_Configurations| Service Orchestrator Installations and Configurations]]
-* [[Service_Orchestrator_Blinking_Lamps_Example| Service Orchestrator Blinking Lamps Example]]
-* [[Service_Orchestrator_ASOR_Engine_Tutorial| Service Orchestrator ASOR Engine Tutorial]]
-* [[Service_Orchestrator_ASOR_Current_Status| Service Orchestrator ASOR Current Status]]
+* [[Service Orchestrator Work Plan | Service Orchestrator Work Plan]]
+* [[Service Orchestrator Installations And Configurations| Service Orchestrator Installations and Configurations]]
+* [[Service Orchestrator Blinking Lamps Example| Service Orchestrator Blinking Lamps Example]]
+* [[Service Orchestrator ASOR Engine Tutorial| Service Orchestrator ASOR Engine Tutorial]]
+* [[Service Orchestrator ASOR Current Status| Service Orchestrator ASOR Current Status]]
 |}
 
 === Requirements ===
@@ -244,5 +244,5 @@ Manual writing of orchestration scripts.
 
 *[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
 *[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
-*[[Service_Management|3 - Service Management]] 
-*[[Service_Orchestration|4 - Service Orchestration]]
+*[[Service Management|3 - Service Management]] 
+*[[Service Orchestration|4 - Service Orchestration]]
