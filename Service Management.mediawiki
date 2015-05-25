@@ -1,4 +1,4 @@
-<span style="font-size: small"> [[General Design Decisions from Consolidation Process |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation Process|2]] [[Service Management|3]] [[Service Orchestration|4]] | </span> <span style="font-size: small"> [[Service Orchestration |next >>]] </span> <p align="right">[http://forge.universaal.org/mediawiki/index.php?title=Service_Infrastructure_Expert_Group&action=pdfbook Download SIEG wiki pages as a PDF book]</p> 
+<span style="font-size: small"> [[General Design Decisions from Consolidation Process |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation Process|2]] [[Service Management|3]] [[Service Orchestration|4]] | </span> <span style="font-size: small"> [[Service Orchestration |next >>]] </span>  
 
 
 <font size="6">Service Management</font>
