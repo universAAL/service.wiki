@@ -19,31 +19,31 @@ As ASOR scripts are scripts written in a certain language, there is a need for a
 The AAL Space Orchestrator manages a configurable database of the installed scripts and starts the interpreter to run such scripts in a situation-aware way. The interpreter may be part of ASOR. The idea of universAAL scripting language is to use some scripting language (like BPEL) to compose (glue) other services into one new composite service.
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''ASOR: AAL Space Orchestrator''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.service / srvc.asor
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 |  scan-composite:mvn:org.universAAL.service/srvc.asor/x.y.0/composite 
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/service/trunk/srvc.asor ''<svn>''/service/trunk/srvc.asor]
+|  SVN Address
+| [http://forge.universaal.org/svn/service/trunk/srvc.asor ''&lt;svn&gt;''/service/trunk/srvc.asor]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/service/org.universAAL.service$srvc.asor ''<ci-service>''/org.universAAL.service$srvc.asor]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/service/org.universAAL.service$srvc.asor ''&lt;ci-service&gt;''/org.universAAL.service$srvc.asor]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/service/site/srvc.asor/apidocs/index.html ''<ci-service>''/site/srvc.asor/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/service/site/srvc.asor/apidocs/index.html ''&lt;ci-service&gt;''/site/srvc.asor/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/service/srvc.asor/ ''<maven-release-service>''/srvc.asor]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/service/srvc.asor/ ''&lt;maven-release-service&gt;''/srvc.asor]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/service/srvc.asor/ ''<maven-snapshots-service>''/srvc.asor]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/service/srvc.asor/ ''&lt;maven-snapshots-service&gt;''/srvc.asor]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | References
+|  References
 |
 * [[Service Orchestrator Work Plan | Service Orchestrator Work Plan]]
 * [[Service Orchestrator Installations And Configurations| Service Orchestrator Installations and Configurations]]
@@ -131,22 +131,22 @@ A current implementation in Persona is in http://forge.universaal.org/svn/servic
 * Realization of the Orchestrator with context-aware activation (Fh-IGD 2 PMs, design contribution by FZI)
 
 ==== Development Plan ====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M28
+|  M28
 | Scripting language specification 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+|  M33
 | Realization of the language interpreter 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing, currently OWLS-API is used
+|  ongoing, currently OWLS-API is used
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+|  M33
 | Realization of the Orchestrator with context-aware activation
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | open
+|  open
 |-
 |}
 
@@ -158,28 +158,28 @@ Implement one of the WP4 applications as a universAAL script instead of Java.
 === Black-box description ===
 A shell added to the OSGi shell that enables developers to run commands by typing them in the OSGi console, at least for simulating context events. 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''ASOR shell''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+|  SVN Address
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+|  Continuous Integration
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+|  Maven Release Repository
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+|  Maven Snapshot Repository
 | TBD
 |}
 
@@ -203,28 +203,28 @@ Writing scripts to run from the OSGi shell.
 === Black-box description ===
 A graphical interactive tool to facilitate the development of orchestrating scripts based on the knowledge about available functionality and / or loaded ontologies
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''ASOR Visual Editor''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+|  SVN Address
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+|  Continuous Integration
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+|  Maven Release Repository
 | TBD
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+|  Maven Snapshot Repository
 | TBD
 |}
 === Requirements ===

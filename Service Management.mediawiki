@@ -8,34 +8,34 @@ Extends the middleware by providing for service-based semantic interoperability.
 ''This building block consists of a single component: the service bus.''
 
 == Bundles ==
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Service Bus''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.middleware / mw.bus.service {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.bus.service.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.service.core ''<svn>''/middleware/trunk/middleware.core/mw.bus.service.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.service.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.bus.service.osgi]
+|  SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.service.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.bus.service.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.service.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.bus.service.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.service.core ''<ci-middleware>''/org.universAAL.middleware$mw.bus.service.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.service.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.bus.service.osgi]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.service.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.service.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.service.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.service.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.bus.service.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.bus.service.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.bus.service.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.bus.service.osgi/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.bus.service.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.bus.service.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.bus.service.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.bus.service.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.service.core/ ''<maven-release-middleware>''/mw.bus.service.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.service.osgi/ ''<maven-release-middleware>''/mw.bus.service.osgi]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.service.core/ ''&lt;maven-release-middleware&gt;''/mw.bus.service.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.service.osgi/ ''&lt;maven-release-middleware&gt;''/mw.bus.service.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.service.core/ ''<maven-snapshots-middleware>''/mw.bus.service.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.service.osgi/ ''<maven-snapshots-middleware>''/mw.bus.service.osgi]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.service.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.service.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.service.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.service.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/mw.bus.service
 |}
 
@@ -141,34 +141,34 @@ UNISIG (part of their general work on reliability)
 * revise bus strategy to avoid single point of failure
 
 === Development Plan ===
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | complete the implementations for querying service profiles
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | add support for declaring the required permissions in service profiles and enhance the matchmaking to check granted permissions against the required ones (in coordination with enhancements in mw.bus.model and in cooperation with the security expert group)
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | Improve support for non-functional parameters (OWL-S service parameters) and improve the documentation to push their usage
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | Enhance the interfaces to allow direct work with OWL and SPARQL as strings in addition to the equivalent Java interfaces
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | partly done (OWL done, SPARQL open)
+|  partly done (OWL done, SPARQL open)
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+|  M30
 | enhance the mechanisms and the Java interface for SPARQL-based service requests and queries to handle also the case of “composition by query”
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | not started
+|  not started
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+|  M30
 | Revise bus strategy to avoid single point of failure
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
 |}
 
