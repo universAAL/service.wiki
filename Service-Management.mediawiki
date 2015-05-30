@@ -1,7 +1,3 @@
-<span style="font-size: small"> [[General Design Decisions from Consolidation Process |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation Process|2]] [[Service Management|3]] [[Service Orchestration|4]] | </span> <span style="font-size: small"> [[Service Orchestration |next >>]] </span>  
-
-
-<font size="6">Service Management</font>
 == Black-box description ==
 Extends the middleware by providing for service-based semantic interoperability. It mediates between independently developed provider and requester agents that might be arbitrarily distributed on different nodes within an AAL space. It hides the distribution and the possible heterogeneity of the execution environment of the provider and requester agents. It defines protocols for provider agents how to advertise their service utilities by semantically describing them in service profiles and how to cooperate in the processing of service requests. It also defines protocols for requester agents how to formulate their requests semantically in terms of goals that they want to reach. Finally, it resolves the mediation task by matchmaking between the received service requests and the advertised service profiles and by taking over all the necessary conversions for realizing the targeted end-to-end communication without the need that the two ends know each other. It should be sufficient that they share the same or at least a compatible understanding of the related domain.
 
@@ -31,19 +27,7 @@ Extends the middleware by providing for service-based semantic interoperability.
 |-
 |  Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.service.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.service.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.service.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.service.osgi]
-|-
-|  Reports
-| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
-|-
-|  Design
-| Enterprise Architect: 10- Context View/WP2 subsection/mw.bus.service
 |}
-
-== Requirements ==
-* '''RC4_TR1:''' ''Semantic matchmaking''
-* '''RC4_TR2:''' ''Service Description''
-* '''RC4_TR6:''' ''Service Registry''
-* '''RC9_R1:''' ''Dependability''
 
 == Features ==
 * Distribution and heterogeneity of Service Providers and Service Requesters is hidden from the involved parties
@@ -98,8 +82,6 @@ This way the Service Requesters will be able to
 '''Targeted Improvements''': complete the implementation
 
 == Implementation ==
-=== Initial implementation from selected input projects ===
-The initial implementation was taken from PERSONA.
 
 '''Reliability'''
 
@@ -127,69 +109,3 @@ The querying is done via the following methods:
 * ''public ServiceProfile[] getAllServices(String callerID);''
 * ''public ServiceProfile[] getMatchingService(String callerID, Service s);''
 * ''public ServiceProfile[] getMatchingService(String callerID, String[] keywords);''
-
-=== Work Division ===
-Fh-IGD: 2 PMs
-* complete the implementations for querying service profiles
-* add support for declaring the required permissions in service profiles and enhance the matchmaking to check granted permissions against the required ones (in coordination with enhancements in mw.bus.model and in cooperation with the security expert group) 
-* improve support for non-functional parameters (OWL-S service parameters) and improve the documentation to push their usage
-CERTH: 2.5 PMs
-* enhance the interfaces to allow direct work with OWL and SPARQL as strings in addition to the equivalent Java interfaces 
-* enhance the mechanisms and the Java interface for SPARQL-based service requests and queries to handle also the case of “composition by query” 
-
-UNISIG (part of their general work on reliability)
-* revise bus strategy to avoid single point of failure
-
-=== Development Plan ===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M24
-| complete the implementations for querying service profiles
-|  done
-|-
-|  M24
-| add support for declaring the required permissions in service profiles and enhance the matchmaking to check granted permissions against the required ones (in coordination with enhancements in mw.bus.model and in cooperation with the security expert group)
-|  done
-|-
-|  M24
-| Improve support for non-functional parameters (OWL-S service parameters) and improve the documentation to push their usage
-|  ongoing
-|-
-|  M24
-| Enhance the interfaces to allow direct work with OWL and SPARQL as strings in addition to the equivalent Java interfaces
-|  partly done (OWL done, SPARQL open)
-|-
-|  M30
-| enhance the mechanisms and the Java interface for SPARQL-based service requests and queries to handle also the case of “composition by query”
-|  not started
-|-
-|  M30
-| Revise bus strategy to avoid single point of failure
-|  ongoing
-|-
-|}
-
-== Test Cases ==
-'''Reliability'''
-* Inject failures and see how the bus handles them.
-
-'''Format of Service Profiles and Service Requests'''
-* Implement examples of ServiceRequests in terms of OWL
-* Implement examples of service composition by query
-
-'''Querying services, listening to services'''
-* Populate the ServiceBus with various Service Callees/Service Profiles and run various queries on them.
-
-'''Match Making'''
-* Testing security: Register service callees/profiles with different required permissions. Install applications with matching/not matching granted permissions. Send service requests from different applications and check that the applications with matching permissions succeed and the applications with not matching permissions fail to call the service callees.
-* Testing non-functional parameters - register service callees with the same profile except for different non-functional parameters. Send service requests and check that service callees with better non-functional parameters are chosen.
-
-==Chapters==
-
-*[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
-*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
-*[[Service Management|3 - Service Management]] 
-*[[Service Orchestration|4 - Service Orchestration]]
