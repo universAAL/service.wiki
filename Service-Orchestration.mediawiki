@@ -34,14 +34,6 @@ The AAL Space Orchestrator manages a configurable database of the installed scri
 |-
 |  Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/service/srvc.asor/ ''&lt;maven-snapshots-service&gt;''/srvc.asor]
-|-
-|  References
-|
-* [[Service Orchestrator Work Plan | Service Orchestrator Work Plan]]
-* [[Service Orchestrator Installations And Configurations| Service Orchestrator Installations and Configurations]]
-* [[Service Orchestrator Blinking Lamps Example| Service Orchestrator Blinking Lamps Example]]
-* [[Service Orchestrator ASOR Engine Tutorial| Service Orchestrator ASOR Engine Tutorial]]
-* [[Service Orchestrator ASOR Current Status| Service Orchestrator ASOR Current Status]]
 |}
 
 === Features ===
