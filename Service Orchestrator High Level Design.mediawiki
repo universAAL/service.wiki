@@ -1,3 +1,0 @@
-This page is deprecated and was split between:
-*[[Service Orchestration| Service Orchestration]]
-*[[Service Orchestrator Work Plan| Work Plan]]
