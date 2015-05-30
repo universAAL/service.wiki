@@ -1,8 +1,3 @@
-<span style="font-size: small"> [[Service Infrastructure Expert Group |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation Process|2]] [[Service Management|3]] [[Service Orchestration|4]] | </span> <span style="font-size: small"> [[Service Management |next >>]] </span>  
-
-
-<font size="6"> General Design Decisions from Consolidation Process</font>
-
 == Design Decisions ==
 * Service Model and Service Brokering
 ** Service offers and requests shall be described based on rich formal semantics which allow for automatic matchmaking based on a variety of background information during runtime. This decouples service consumer and provider to an utmost degree and ensures a maximum of openness for different service providers.
@@ -21,10 +16,8 @@ Based on the above design decisions and general demands, all input projects were
 ** Yellow = somewhat compliant
 ** Red = not compliant
 
-    
 [[https://raw.githubusercontent.com/wiki/universAAL/service/SIEGInputProjects.png|1000px|center]]
 
-<!--
 {| border="1"
 |-
 ! Design Decisions & Demands
@@ -75,14 +68,7 @@ Based on the above design decisions and general demands, all input projects were
 | style="background:lime" | BPEL
 | style="background:lime" | BPEL
 |}
--->
+
 
 == Adoption of technologies ==
 The choice of the input project was simple since only PERSONA was compliant with the requirements in all categories.
-
-== Chapters ==
-
-*[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
-*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
-*[[Service Management|3 - Service Management]] 
-*[[Service Orchestration|4 - Service Orchestration]]
