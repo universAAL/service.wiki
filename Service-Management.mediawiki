@@ -36,16 +36,10 @@ Extends the middleware by providing for service-based semantic interoperability.
 * The service consumption is semantics based - Service Requesters specify the semantics of the requested service, rather than specifying its syntax
 
 == Design Decisions & specification ==
-=== Reliability ===
-Currently, all the matchmaking (the decision which Service to call) is performed in the ''coordinator'' -- the node that holds all the service profiles. All the communication in the ServiceBus flows through the coordinator node. If the coordinator node fails, the service bus stops to function -- we have a single point of failure here.
-
-'''Targeted Improvements''': Improve reliability
-
 === Format of Service Profiles and Service Requests ===
 The Service Profiles and Service Requests will be formulated in two ways:
 # using Java classes mapped to OWL classes. The idea is to save the programmers working directly with RDF, OWL and SPARQL. Currently, Semantic Web technologies are not widespread enough and they are not part of standard Computer Science curriculum. Many programmers are unfamiliar with the Semantic Web technologies and can be intimidated by them.
 # using RDF and OWL directly - more terse way than the Java classes
-'''Targeted Improvements''': Enhance the interfaces to add SPARQL querying and composition by query
 
 === Match Making ===
 Match Making is finding appropriate Service Operations according to their Service Profiles, that match Service Request.
@@ -56,8 +50,6 @@ The "best" here means more specialized. For example, if we have the hierarchy of
 A profile that talks about specific values will be preferred over a profile that talks about generic values. For example, a profile that handles some specific lamp or a lamp at some specific location will be preferred over the profile that talks about all the lamps. This way less parameters will be sent providing better performance.
 
 The matchmaking is based on sub class relationships (''rdfs:subClassOf'') for Service classes, and makes heavy use of the basic matchmaking capabilities of [http://forge.universaal.org/wiki/middleware:Data_Representation_Building_Block Data Representation building block] of the middleware for matching input, output, and effects.
-
-'''Targeted Improvements''': Implement support for permissions and non-functional parameters
 
 === The Protocol - register/unregister, send request/ response, input/output parameters etc. ===
 The current protocol is as follows:
@@ -70,7 +62,6 @@ The current protocol is as follows:
 # ServiceProvider.handleCall() processes the call and returns a ServiceResponse
 # the ServiceResponse is returned to the ServiceRequester.
 # Service provider can unregister the service
-'''Targeted Improvements''': None planned.
 
 === Querying services, listening to services ===
 There should be a possibility to query existing services without calling them. There should be also a possibility to register as a listener to some services and receive notifications when some service becomes available/unavailable.
@@ -79,14 +70,7 @@ This way the Service Requesters will be able to
 # dynamically react to changes in Service Providers (register/unregister)
 # query for existing services and implement their own custom match making, not using the standard match-making mechanism
 
-'''Targeted Improvements''': complete the implementation
-
 == Implementation ==
-
-'''Reliability'''
-
-The current implementation is in ''org.universAAL.middleware.service.impl.ServiceBusImpl'' in mw.bus.service.core.
-
 '''Service Profiles and Service Requests'''
 
 The current implementation is based on ''org.universAAL.middleware.service.owls.profile.ServiceProfile'' and ''org.universAAL.middleware.service.ServiceRequest'' in mw.bus.service.core.
