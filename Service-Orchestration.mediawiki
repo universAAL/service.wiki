@@ -3,9 +3,6 @@
 == Black-box description ==
 This component is based on the idea of support for Service Composition using an appropriate “scripting” language, such as BPEL and OWL-S, with a workflow engine for executing composite services defined in those languages. However, the AAL Space Orchestrator (ASOR) should work on the basis of a novel scripting language that allows to utilize the whole functionality available in AAL spaces, including interaction with human users and context-aware activation. Scripting Domain Specific languages facilitate programmers productivity and are especially effective for small tasks, such composing several services, with simple control and data flow.
 
-== Requirements ==
-* '''RC4_TR3:''' ''Service Composition''
-
 == Design decisions ==
 As ASOR scripts are scripts written in a certain language, there is a need for a specification of those scripts and an interpreter that can interpret and execute them. The interpreter can be realized by using an external library of an existing framework. Therefore, ASOR itself can be done with only one module. Other modules of this building block can include a shell added to the OSGi shell that enables developers to run commands by typing them in the OSGi console, at least for simulating context events as well as (visual) editors for the creation of scripts. Currently, there is only one module - ASOR itself; others will be added later.
 
