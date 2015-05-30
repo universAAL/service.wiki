@@ -1,6 +1,6 @@
-[[Home|Introduction to the Service Infrastructure Expert Group]]
+[[Introduction to the Service Infrastructure Expert Group|Home]]
 
-[[Design Decisions from Consolidation|Design Decisions]]
+[[Design Decisions|Design Decisions from Consolidation]]
 
 [[Service Management|Service Management]] 
 
