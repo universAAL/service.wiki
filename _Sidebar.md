@@ -1,4 +1,4 @@
-[[Introduction to the Service Infrastructure Expert Group|Home]]
+[[Introduction|Home]]
 
 [[Design Decisions|Design Decisions from Consolidation]]
 
