@@ -1,7 +1,4 @@
-<span style="font-size: small"> [[Service Orchestration |<< prev]] </span> <span style="font-size: medium"> | [[Service Infrastructure Expert Group|1]] [[General Design Decisions from Consolidation Process|2]] [[Service Management|3]] [[Service Orchestration|4]] | </span> <span style="font-size: small"> [[General Design Decisions from Consolidation Process |next >>]] </span>  
-
-
-<font size="6">Introduction to the Service Infrastructure Expert Group</font>
+Introduction to the Service Infrastructure Expert Group
 
 <!--
 [[https://raw.githubusercontent.com/wiki/universAAL/service/SIEG_ID.png]]
@@ -100,10 +97,3 @@ The following requirements are related to this expert group. More information ab
 * '''RC4_TR5:''' ''Tools for Deployment of Services'' Easy to use tools shall support deployment of services [Covers RC4_R2]. Rationale: Providing tool support for deployment of services is necessary to reduce deployment time and costs. This is the main measure to achieve easy deployment of services.
 * '''RC4_TR6:''' ''Service Registry'' The platform shall define a service registry where available services are collected and service can be queried and accessed. Managing listeners for registration/cancellation of services must be supported [Covers RC4_R1, RC4_R3]. Rationale: A service registry is able to decouple service providers and service consumers. Decoupling is necessary to allow for semantic interoperability.
 * '''RC4_TR7:''' ''Ontology Mapping'' The platform shall support declarative mapping between "service requester agents " and "service provider agents" that use different vocabularies (ontologies) [Covers RC4_R3]. Rationale: This declarative mapping is also called semantic service matching.
-
-==Chapters==
-
-*[[Service Infrastructure Expert Group|1 - Introduction to the Service Infrastructure Expert Group]]
-*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
-*[[Service Management|3 - Service Management]] 
-*[[Service Orchestration|4 - Service Orchestration]]
