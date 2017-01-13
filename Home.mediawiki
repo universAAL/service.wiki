@@ -8,21 +8,25 @@ Introduction to the Service Infrastructure Expert Group
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Service Infrastructure''
 |-
+<!--
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
 | http://forge.universaal.org/gf/project/service/
 |-
+-->
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | GIT Root Repository
 | http://github.com/universAAL/service
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
 | http://github.com/universAAL/service/wiki
 |-
+<!--
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
 | http://forge.universaal.org/gf/project/service/tracker/
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forums
 | http://forge.universaal.org/gf/project/service/forum/
 |-
+-->
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
 | http://depot.universaal.org/hudson/job/service/
 |-
