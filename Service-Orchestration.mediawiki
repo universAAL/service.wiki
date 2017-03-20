@@ -1,86 +1,99 @@
-''NOTE: the text below is written for the old ASOR which has used OWL-S services. There is a new one available that uses Javascript. However, most of the text is still valid.''
+== Description ==
+The AAL Space Orchestrator (ASOR) is based on the idea of providing support for Service Composition using an appropriate “scripting” language with a workflow engine for executing composite services defined in those languages. However, ASOR should work on the basis of a novel scripting language that allows to utilize the whole functionality available in AAL spaces, including interaction with human users and context-aware activation. Scripting Domain Specific languages facilitate programmers productivity and are especially effective for small tasks, such composing several services, with simple control and data flow.
 
-== Black-box description ==
-This component is based on the idea of support for Service Composition using an appropriate “scripting” language, such as BPEL and OWL-S, with a workflow engine for executing composite services defined in those languages. However, the AAL Space Orchestrator (ASOR) should work on the basis of a novel scripting language that allows to utilize the whole functionality available in AAL spaces, including interaction with human users and context-aware activation. Scripting Domain Specific languages facilitate programmers productivity and are especially effective for small tasks, such composing several services, with simple control and data flow.
+Currently, ASOR allows to execute Javascript with (almost) the same API that is used for Java applications. The scripts can be added, changed, and removed ''at runtime'' - this provides a simple method not only for the execution in a target environment, but also to inject arbitrary service requests or context events for testing and development purposes.
 
-== Design decisions ==
-As ASOR scripts are scripts written in a certain language, there is a need for a specification of those scripts and an interpreter that can interpret and execute them. The interpreter can be realized by using an external library of an existing framework. Therefore, ASOR itself can be done with only one module. Other modules of this building block can include a shell added to the OSGi shell that enables developers to run commands by typing them in the OSGi console, at least for simulating context events as well as (visual) editors for the creation of scripts. Currently, there is only one module - ASOR itself; others will be added later.
+Since: 3.2.0
 
-== AAL Space Orchestrator ==
-=== Black-box description ===
-The AAL Space Orchestrator manages a configurable database of the installed scripts and starts the interpreter to run such scripts in a situation-aware way. The interpreter may be part of ASOR. The idea of universAAL scripting language is to use some scripting language (like BPEL) to compose (glue) other services into one new composite service.
+==Starting ASOR==
+ASOR consists of a single bundle with an additional bundle defining the ontology.
 
-=== Bundles ===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''ASOR: AAL Space Orchestrator''
-|-
-|  Maven artefact
-| org.universAAL.service / srvc.asor
-|-
-|  OSGi Composite bundle
-|  scan-composite:mvn:org.universAAL.service/srvc.asor/x.y.0/composite 
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/service/trunk/srvc.asor ''&lt;svn&gt;''/service/trunk/srvc.asor]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/service/org.universAAL.service$srvc.asor ''&lt;ci-service&gt;''/org.universAAL.service$srvc.asor]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/service/site/srvc.asor/apidocs/index.html ''&lt;ci-service&gt;''/site/srvc.asor/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/service/srvc.asor/ ''&lt;maven-release-service&gt;''/srvc.asor]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/service/srvc.asor/ ''&lt;maven-snapshots-service&gt;''/srvc.asor]
-|}
+In Karaf, execute the following shell commands:
+ install mvn:org.universAAL.ontology/ont.asor
+ install mvn:org.universAAL.service/srvc.asor
 
-=== Features ===
-* Service composition language, ASOR scripts can work with all three buses
-* Management of scripts
-* Execution of scripts
-* Context-aware interaction
+In Pax/Eclipse, add the following to your run config:
+ mvn:org.universAAL.ontology/ont.asor
+ mvn:org.universAAL.service/srvc.asor
 
-=== Design Decisions ===
-The existing Persona implementation uses jBPM Workflow Engine which is under LGPL license and probably would not fit universAAL. The Engine can execute processes described in BPEL or in its own language - jPDL.
+You may need to add a concrete version number add the end, e.g. "/3.2.0".
 
-An optional implementation would be OWLS-API- http://on.cs.unibas.ch/owls-api/, that has a composition engine based on OWL-S and is under MIT license.
+ASOR must be started after the middleware, first the ontology (ont.asor) and then ASOR itself (srvc.asor).
 
-==== Introduction ====
-The latest proposal is to take [http://on.cs.unibas.ch/owls-api/index.html OWL-S API] as a basis for the ASOR. This project implements a Java APIs for running OWL-S processes. It is a part of [http://on.cs.unibas.ch/ OSIRIS Next open service infrastructure project] at the University of Basel.
+==Starting scripts==
+ASOR is watching a special folder that can be used for hot deployment.
 
-The project is under MIT license - [http://on.cs.unibas.ch/owls-api/license.html]. However, some of its dependencies may have a different license.
+Karaf: karaf.distro\etc\srvc.asor
 
-The SVN Web Access is here - [http://on.cs.unibas.ch/sventon/repos/on/list/trunk/owls-api] .
-The SVN URI is http://on.cs.unibas.ch/svn/repos/on/trunk/owls-api .
+Pax/Eclipse: rundir\confadmin\srvc.asor
 
-The idea is to extend OWL-S to add to it constructs for working with universAAL buses and general programming constructs similar to service orchestration languages like [http://docs.oasis-open.org/wsbpel/2.0/OS/wsbpel-v2.0-OS.html BPEL]. The requirements for the features to be added appear in the following section. The extended OWL-S will be called "ASOR SL" (ASOR Scripting Language).
+All files that are in this folder when ASOR is started, are executed (please note, that the scripts are started in an arbitrary order). Additionally, you can add, remove, or change files at runtime.
 
-===== The benefits of using OWL-S API =====
-* Code reuse - no need to reimplement the parser and the execution engine of OWL-S
-* The benefit of using OWL-S - a possibility to reuse existing OWL-S editors such as [http://owlseditor.semwebcentral.org/index.shtml OWL-S Protege Plugin] (see [http://owlseditor.semwebcentral.org/documents/tutorial.pdf this tutorial] )  and [http://staff.um.edu.mt/cabe2/supervising/undergraduate/owlseditFYP/OwlSEdit.html OWL-S Editor from university of Malta].
-* A possibility to contribute to OWL-S, OWL-S API and OWL-S editors (the "Tapas" approach)
-* ASOR scripts will be able to use OWL-S functionality, so they can call plain java and Web Services, in addition to universAAL services
+==Programming scripts==
+The API is nearly the same as for Java, but the syntax is a bit different. For example, a property path is defined in Java as String array (e.g.: ''new String[] { Lighting.PROP_CONTROLS }'') and in Javascript as array (e.g. ''[Lighting.PROP_CONTROLS]'').
 
-===== The Concept Map =====
-* OWL classes/properties are represented by concept names with namespaces, such as owls:Process
-* The OWL-S classes are represented by grey-blue color
-* ASOR classes/concepts are represented by orange color
-* universAAL OWL/Java classes/concepts are represented by light green color
-* when non-OWL concepts are related to OWL concepts, dashed lines are used for example when we state that ASOR script contains asor:Process
+The classes that need to be used must be imported explicitely with the command importClass or importPackage. The following classes are automatically imported:
+* general: MergedRestriction
+* service bus: ServiceRequest, ServiceCall, ServiceResponse, CallStatus, ProcessOutput
+* context bus: ContextEvent, ContextEventPattern
 
-==== The Main Concept Map ====
-[[https://raw.githubusercontent.com/wiki/universAAL/service/ASORMainConceptMap.png|750px]]
+There are two pre-defined objects: ''ctxt'' and ''service'' for the respective bus. Callbacks from these buses are realized as methods in Javascript: you have to define a method and register this method name as callback. Additionally, the pre-defined objects have methods to call a service and to publish an event.
 
-==== Design principles ====
-# The main design principle is to make one ASOR script represent multiple Service Callers/Callees, Context Publishers/Subscribers, UI Callers/Handlers. This way, for example, an implementation of a universAAL service will be transparent for the service callers. Service callers will not be aware who is handling their service request - a Java service callee or a script service callee. The same for Context Events/Service Requests/UI requests - it does not matter who publishes/consumes these messages - a script or a uAAL Java component. The following concept map demonstrates the relation between Java Application, ASOR script and the middleware - note that the origin of BusMembers (Java application or ASOR script) is transparent to the middleware and to other bus members. <span style="color:red">Important: here a different approach for owls:Process is proposed - the owls:Process will represent not a single service, but an application that can provide multiple services. Here the concept of "Process" is used in a similar way to BPEL ''process''. ASOR script is a counterpart of an AAL application, not a counterpart of universAAL Service Callee.</span><br>[[https://raw.githubusercontent.com/wiki/universAAL/service/ASORAndUAALConceptMap.png|750px]]
-# ASOR will represent uAAL Callers/Publishers (Service/UI Callers and Context Publishers) as a kind of owls:Process (or, alternatively, as a kind of owls:Perform). So an external universAAL service will be represented by a special stub owls:Process that will represent the universAAL service.
-# ASOR will represent uAAL Callees/Subscribers (Service Callees/Context Subscribers/UI Handlers) as event handlers, similar to eventHandlers of [http://docs.oasis-open.org/wsbpel/2.0/OS/wsbpel-v2.0-OS.html BPEL]<br>[[https://raw.githubusercontent.com/wiki/universAAL/service/ASORAndUAALConceptMap2.png|750px]]
-===== Specific Design Points =====
-# Make asor:CallService, asor:PublishContextEvent and asor:sendUIRequest sub classes of asor:ProcessStub which is a subclass of owls:AtomicProcess. This way the Composite Processes will contain regular owls:Perform individuals as leafs, which will have asor:ProcessStub as an object owls:process property. An alternative is to make  uaal:ServiceRequest, uaal:ContextEvent and uaal:UIRequest sub classes of asor:Perform which is a subclass of owls:Perform. ''Handles requirements 1, 3.''<br>[[https://raw.githubusercontent.com/wiki/universAAL/service/ASORControlConstructStub.png|750px]]
-# Implementing event handlers. The process will have a property asor:eventHandler. The range of asor:eventHandler could be asor:EventHandler class that can have a property asor:eventSubscription with range asor:EventSubscription. uaal:ServiceProfile, uaal:ContextSubscription and uaal:UIProfile will be sub classes of asor:EventSubscription. The asor:eventSubscription property means that once uaal:ServiceCall or uaal:ContextEvent or uaal:UIRequest arrive asynchronously to the process run by ASOR, an action is performed as specified by the asor:action property. Its range is owls:Perform. (Note that this way any OWL-S service can be called on receiving uAAL:ServiceCall or uaal:ContextEvent).  Additional properties of asor:EventHandler will be asor:event and asor:binding. asor:event will have asor:Event as the range. asor:Event will have uaal:ServiceCall, uaal:ContextEvent or uaal:UIRequest as sub classes. asor:binding will "bind" the values of asor:Event with input parameters of the process associated with owls:Perform or with local variables of the process. ''Handles requirements 2, 3.2, 4, 6, 7''<br>[[https://raw.githubusercontent.com/wiki/universAAL/service/ASOREventHandler.png|750px]]
-# Add global properties to asor:Process, for example asor:currentTime, asor:user, similarly to [[http://docs.codehaus.org/display/MAVENUSER/MavenPropertiesGuide Maven built in properties]] Current time should be a pseudo-property which will return current time every time it is used in a query. 
-# Requirement 3.1 should be handled by the regular owls:binding.
-# the requirement 7.4 is not clear - why the binding of the properties of the context event should be restricted
-# the question remains which reasoning should be done by the ASOR and which reasoning should be done by universAAL. The match-making should probably be done by universAAL. Queries of local variables in ASOR process, could involve reasoning performed by ASOR (OWL-S API).
+The next sections demonstrate the usage of the context bus. The service bus works equivalently.
+
+===Sending context events===
+The following example publishes an event, saying that the brightness of ''lamp1'' has changed to ''100''.
+
+ importPackage(java.util);
+ importClass(org.universAAL.ontology.lighting.LightSource);
+ importClass(java.lang.Integer);
+ 
+ var NAMESPACE = "http://ontology.igd.fhg.de/ASORLightingServer.owl#";
+ var LAMP = NAMESPACE + "lamp";
+ 
+ // publish context event
+ ctxt.publish(new LightSource(LAMP+"1"), LightSource.PROP_SOURCE_BRIGHTNESS, Integer.valueOf(100));
+
+It first imports some classes and defines some namespaces for URIs (in this example, we could also define the URI directly when calling the constructor of LightSource, without defining NAMESPACE and LAMP). Then, the ''ctxt'' object is used to publish the new fact.
+
+Please note, that we have used ''Integer.valueOf(100)'' instead of ''100'' directly because Javascript would interpret this as a double value and then there could be a problem with the matchmaking.
+
+===Receiving context events===
+The following example registers a callback method with a context event pattern. The method is called whenever the registered event is available on the context bus.
+
+ importPackage(java.util);
+ importClass(org.universAAL.ontology.lighting.LightSource);
+ 
+ function handleEvent(event) {
+    // do something
+ }
+ 
+ var cep = new ContextEventPattern();
+ cep.addRestriction(MergedRestriction.getAllValuesRestriction(ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
+ ctxt.register("handleEvent", cep);
+
+When calling ''register'' of the ''ctxt'' object, the name of the callback method needs to be provided. That way, you can have different callbacks for different context subscribers and service callees in the same script.
+
+==Examples==
+There are some short examples for the different bus members at:
+SVN\support\trunk\tutorials\asor
+
+A port of the lighting sample is available at:
+SVN\support\trunk\samples\lighting\asor-scripts
+
+==Integration with the service bus==
+There is also a preliminary ontology available that can be used to interact with ASOR via the service bus. There are services defined to
+* get all supported scripting engines
+* get all scripts
+* add a new script
+* remove an existing script
+
+As there is a possibility to modify scripts directly in the folder, the ontology and the integration with the service bus are only preliminary and subject to change in the near future.
+
+==Known issues and limitations==
+* Due to a bug in Felix, you should use at least Apache Felix 2.0.3.
+* Only Javascript is supported yet, although the framework can be extended with other [https://www.jcp.org/en/jsr/detail?id=223 JSR-223] languages, like Python or Groovy.
+* Security needs to be considered. Future versions may sandbox the scripts.
+* UI Bus is not integrated.
+* Types must be given explicitely:  e.g. ''Integer.valueOf(100)''.
+* Ontology and service bus integration is preliminary.
