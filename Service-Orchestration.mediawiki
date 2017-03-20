@@ -75,11 +75,11 @@ The following example registers a callback method with a context event pattern. 
 When calling ''register'' of the ''ctxt'' object, the name of the callback method needs to be provided. That way, you can have different callbacks for different context subscribers and service callees in the same script.
 
 ==Examples==
-There are some short examples for the different bus members at:
-SVN\support\trunk\tutorials\asor
+There are some short examples for the different bus members at:<br>
+[https://github.com/universAAL/samples/tree/master/tutorials/asor samples/tutorials/asor].
 
-A port of the lighting sample is available at:
-SVN\support\trunk\samples\lighting\asor-scripts
+A port of the lighting sample is available at:<br>
+[https://github.com/universAAL/samples/tree/master/lighting/asor-scripts samples/lighting/asor-scripts]
 
 ==Integration with the service bus==
 There is also a preliminary ontology available that can be used to interact with ASOR via the service bus. There are services defined to
