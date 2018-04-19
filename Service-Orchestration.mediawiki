@@ -1,33 +1,50 @@
 == Description ==
-The uSpace Orchestrator (ASOR) is based on the idea of providing support for Service Composition using an appropriate “scripting” language with a workflow engine for executing composite services defined in those languages. However, ASOR should work on the basis of a novel scripting language that allows to utilize the whole functionality available in uSpaces, including interaction with human users and context-aware activation. Scripting Domain Specific languages facilitate programmers productivity and are especially effective for small tasks, such composing several services, with simple control and data flow.
+The uSpace Orchestrator is based on the idea of providing support for Service Composition using an appropriate “scripting” language with a workflow engine for executing composite services defined in those languages. However, the orchestrator should work on the basis of a novel scripting language that allows to utilize the whole functionality available in uSpaces, including interaction with human users and context-aware activation. Scripting Domain Specific languages facilitate programmers productivity and are especially effective for small tasks, such composing several services, with simple control and data flow.
 
-Currently, ASOR allows to execute Javascript with (almost) the same API that is used for Java applications. The scripts can be added, changed, and removed ''at runtime'' - this provides a simple method not only for the execution in a target environment, but also to inject arbitrary service requests or context events for testing and development purposes.
+Currently, the orchestrator allows to execute Javascript with (almost) the same API that is used for Java applications. The scripts can be added, changed, and removed ''at runtime'' - this provides a simple method not only for the execution in a target environment, but also to inject arbitrary service requests or context events for testing and development purposes.
 
 Since: 3.2.0
 
-==Starting ASOR==
-ASOR consists of a single bundle with an additional bundle defining the ontology.
+== Bundles ==
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Service Orchestrator''
+|-
+| Maven artefact
+| org.universAAL.service / srvc.orchestrator
+|-
+| Pax Composite bundle
+| scan-composite:mvn:org.universAAL.service/srvc.orchestrator/'''x.y'''.0/composite
+|-
+| Karaf Feature
+| uAAL-srvc.Orchestrator
+|-
+| Maven Site
+| http://universaal.github.io/service/srvc.orchestrator/
+|}
+
+== Starting the Orchestrator ==
+The orchestrator consists of a single bundle with an additional bundle defining the ontology.
 
 In Karaf, execute the following shell commands:
- install mvn:org.universAAL.ontology/ont.asor
- install mvn:org.universAAL.service/srvc.asor
+ install mvn:org.universAAL.ontology/ont.orchestration
+ install mvn:org.universAAL.service/srvc.orchestrator
 
 In Pax/Eclipse, add the following to your run config:
- mvn:org.universAAL.ontology/ont.asor
- mvn:org.universAAL.service/srvc.asor
+ mvn:org.universAAL.ontology/ont.orchestration
+ mvn:org.universAAL.service/srvc.orchestrator
 
 You may need to add a concrete version number add the end, e.g. "/3.2.0".
 
-ASOR must be started after the middleware, first the ontology (ont.asor) and then ASOR itself (srvc.asor).
+The orchestrator must be started after the middleware, first the ontology (ont.orchestration) and then the orchestrator itself (srvc.orchestrator).
 
 ==Starting scripts==
-ASOR is watching a special folder that can be used for hot deployment.
+The orchestrator is watching a special folder that can be used for hot deployment.
 
-Karaf: karaf.distro\etc\srvc.asor
+Karaf: karaf.distro\etc\srvc.orchestrator
 
-Pax/Eclipse: rundir\confadmin\srvc.asor
+Pax/Eclipse: rundir\confadmin\srvc.orchestrator
 
-All files that are in this folder when ASOR is started, are executed (please note, that the scripts are started in an arbitrary order). Additionally, you can add, remove, or change files at runtime.
+All files that are in this folder when the orchestrator is started, are executed (please note, that the scripts are started in an arbitrary order). Additionally, you can add, remove, or change files at runtime.
 
 ==Programming scripts==
 The API is nearly the same as for Java, but the syntax is a bit different. For example, a property path is defined in Java as String array (e.g.: ''new String[] { Lighting.PROP_CONTROLS }'') and in Javascript as array (e.g. ''[Lighting.PROP_CONTROLS]'').
@@ -76,13 +93,13 @@ When calling ''register'' of the ''ctxt'' object, the name of the callback metho
 
 ==Examples==
 There are some short examples for the different bus members at:<br>
-[https://github.com/universAAL/samples/tree/master/tutorials/asor samples/tutorials/asor].
+[https://github.com/universAAL/samples/tree/master/tutorials/orchestrator%20scripts].
 
 A port of the lighting sample is available at:<br>
-[https://github.com/universAAL/samples/tree/master/lighting/asor-scripts samples/lighting/asor-scripts]
+[https://github.com/universAAL/samples/tree/master/lighting/orchestrator-scripts]
 
 ==Integration with the service bus==
-There is also a preliminary ontology available that can be used to interact with ASOR via the service bus. There are services defined to
+There is also a preliminary ontology available that can be used to interact with the orchestrator via the service bus. There are services defined to
 * get all supported scripting engines
 * get all scripts
 * add a new script
