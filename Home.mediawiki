@@ -4,7 +4,33 @@ Introduction to the Service Infrastructure Expert Group
 [[https://raw.githubusercontent.com/wiki/universAAL/service/SIEG_ID.png]]
 -->
 
-==ID Card==
+
+{| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Links of Interest 
+|-
+| Pax Composite Bundle
+| -
+|-
+| Karaf Feature
+| -
+|-
+| Javadoc
+| https://universaal.github.io/service/srvc.pom/apidocs/index.html
+|-
+| Maven Site
+| https://universaal.github.io/service/srvc.pom/
+|-
+| Repository Status
+| https://github.com/universAAL/platform/wiki/Repository-Status
+|-
+| Maven Release Repository
+| http://depot.universaal.org/maven-repo/releases/org/universAAL/service/
+|-
+| Maven Snapshot Repository
+| http://depot.universaal.org/maven-repo/snapshots/org/universAAL/service/
+|}
+
+
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Service Infrastructure''
 |-
