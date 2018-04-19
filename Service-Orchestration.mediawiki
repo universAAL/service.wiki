@@ -60,7 +60,7 @@ The next sections demonstrate the usage of the context bus. The service bus work
 
 ===Sending context events===
 The following example publishes an event, saying that the brightness of ''lamp1'' has changed to ''100''.
-
+```Java
  importPackage(java.util);
  importClass(org.universAAL.ontology.lighting.LightSource);
  importClass(java.lang.Integer);
@@ -70,14 +70,14 @@ The following example publishes an event, saying that the brightness of ''lamp1'
  
  // publish context event
  ctxt.publish(new LightSource(LAMP+"1"), LightSource.PROP_SOURCE_BRIGHTNESS, Integer.valueOf(100));
-
+```
 It first imports some classes and defines some namespaces for URIs (in this example, we could also define the URI directly when calling the constructor of LightSource, without defining NAMESPACE and LAMP). Then, the ''ctxt'' object is used to publish the new fact.
 
 Please note, that we have used ''Integer.valueOf(100)'' instead of ''100'' directly because Javascript would interpret this as a double value and then there could be a problem with the matchmaking.
 
 ===Receiving context events===
 The following example registers a callback method with a context event pattern. The method is called whenever the registered event is available on the context bus.
-
+```Java
  importPackage(java.util);
  importClass(org.universAAL.ontology.lighting.LightSource);
  
@@ -88,7 +88,7 @@ The following example registers a callback method with a context event pattern. 
  var cep = new ContextEventPattern();
  cep.addRestriction(MergedRestriction.getAllValuesRestriction(ContextEvent.PROP_RDF_SUBJECT, LightSource.MY_URI));
  ctxt.register("handleEvent", cep);
-
+```
 When calling ''register'' of the ''ctxt'' object, the name of the callback method needs to be provided. That way, you can have different callbacks for different context subscribers and service callees in the same script.
 
 ==Examples==
