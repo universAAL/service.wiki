@@ -1,10 +1,5 @@
 Introduction to the Service Infrastructure Expert Group
 
-<!--
-[[https://raw.githubusercontent.com/wiki/universAAL/service/SIEG_ID.png]]
--->
-
-
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Links of Interest 
 |-
@@ -27,42 +22,6 @@ Introduction to the Service Infrastructure Expert Group
 | http://depot.universaal.org/maven-repo/releases/org/universAAL/service/
 |-
 | Maven Snapshot Repository
-| http://depot.universaal.org/maven-repo/snapshots/org/universAAL/service/
-|}
-
-
-{| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Service Infrastructure''
-|-
-<!--
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
-| http://forge.universaal.org/gf/project/service/
-|-
--->
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | GIT Root Repository
-| http://github.com/universAAL/service
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
-| http://github.com/universAAL/service/wiki
-|-
-<!--
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
-| http://forge.universaal.org/gf/project/service/tracker/
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forums
-| http://forge.universaal.org/gf/project/service/forum/
-|-
--->
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| http://depot.universaal.org/hudson/job/service/
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| http://depot.universaal.org/hudson/job/service/site/srvc.pom/apidocs/index.html
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| http://depot.universaal.org/maven-repo/releases/org/universAAL/service/
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
 | http://depot.universaal.org/maven-repo/snapshots/org/universAAL/service/
 |}
 
@@ -101,8 +60,8 @@ The Service Infrastructure relates to the following parts of the D1.3-C - "The u
 
 The next  figure shows universAAL concrete architecture with highlighted Service Infrastructure building blocks:
 
-[[https://raw.githubusercontent.com/wiki/universAAL/service/ArchServiceHighlight.png|800px]]
+[[ArchServiceHighlight.png|800px]]
 
 The following abstract building blocks from the System Decomposition Model in the universAAL deliverable D1.3 Part IV fall into the scope of the SIEG expert group: 
 
-[[https://raw.githubusercontent.com/wiki/universAAL/service/ArchServiceBB.png|700px]]
+[[ArchServiceBB.png|700px]]
