@@ -60,7 +60,7 @@ The next sections demonstrate the usage of the context bus. The service bus work
 
 ===Sending context events===
 The following example publishes an event, saying that the brightness of ''lamp1'' has changed to ''100''.
-```Java
+```javascript
  importPackage(java.util);
  importClass(org.universAAL.ontology.lighting.LightSource);
  importClass(java.lang.Integer);
@@ -77,7 +77,7 @@ Please note, that we have used ''Integer.valueOf(100)'' instead of ''100'' direc
 
 ===Receiving context events===
 The following example registers a callback method with a context event pattern. The method is called whenever the registered event is available on the context bus.
-```Java
+```javascript
  importPackage(java.util);
  importClass(org.universAAL.ontology.lighting.LightSource);
  
